@@ -1,3 +1,4 @@
+use crate::http::WIKIMEDIA_USER_AGENT;
 use crate::models::{dedupe, DictionaryEntry, Sense, Source, SourceResult, SynonymGroup, UrlValue};
 use crate::orthography::generate_sharp_s_candidates;
 use anyhow::Result;
@@ -101,7 +102,11 @@ async fn fetch_and_parse_candidate(
     let api_url = build_api_url(candidate);
     let page_url = build_page_url(candidate);
 
-    let response = client.get(&api_url).send().await?;
+    let response = client
+        .get(&api_url)
+        .header(reqwest::header::USER_AGENT, WIKIMEDIA_USER_AGENT)
+        .send()
+        .await?;
     let status = response.status();
     let body = response.text().await?;
 

@@ -217,7 +217,11 @@ fn render_openthesaurus(word: &str) -> Result<SourceResult> {
 }
 
 async fn fetch_response(client: &Client, url: &str) -> Result<(StatusCode, String)> {
-    let response = client.get(url).send().await?;
+    let mut request = client.get(url);
+    if url.contains(".wiktionary.org/") {
+        request = request.header(reqwest::header::USER_AGENT, http::WIKIMEDIA_USER_AGENT);
+    }
+    let response = request.send().await?;
     let status = response.status();
     let body = response.text().await?;
     Ok((status, body))

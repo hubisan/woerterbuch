@@ -5,6 +5,15 @@ use std::time::Duration;
 pub const DEFAULT_USER_AGENT: &str =
     "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0";
 
+/// User agent for Wikimedia sites. Wikimedia answers requests with a
+/// browser user agent from a script with HTTP 429, it wants a name and a
+/// contact: https://meta.wikimedia.org/wiki/User-Agent_policy
+pub const WIKIMEDIA_USER_AGENT: &str = concat!(
+    "woerterbuch/",
+    env!("CARGO_PKG_VERSION"),
+    " (https://github.com/hubisan/woerterbuch)"
+);
+
 pub fn build_client() -> Result<Client> {
     Ok(Client::builder()
         .user_agent(DEFAULT_USER_AGENT)
